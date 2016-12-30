@@ -1,0 +1,59 @@
+表设计：
+
+create table cc_user (
+     id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+     user_id varchar(50),
+     nick varchar(50),
+     shop_id bigint COMMENT '店铺id',
+     shop_name varchar(500) COMMENT '店铺名称',
+     token varchar(100),
+     refresh_token varchar(100),
+     login_time datetime,
+     create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+     modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+create table cc_charge (
+     id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+     user_id varchar(50),
+     type int DEFAULT 1 COMMENT '计费类型',
+     total_count int DEFAULT 0 COMMENT '能够复制商品总数量',
+     expire_time datetime NOT NULL COMMENT '过期时间',
+     create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+     modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+create table cc_job (
+     id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+     url text,
+     postage_id bigint COMMENT '运费模板id',
+     image_folder varchar(500) COMMENT '图片目录',
+     cid bigint COMMENT '商品分类id',
+     image_handle_type int DEFAULT 0 COMMENT '图片处理',
+     is_filter_good int DEFAULT 0 COMMENT '是否过滤重复商品',
+     address varchar(500) COMMENT '商品所在地',
+     is_copy_mobile int DEFAULT 0 COMMENT '是否复制手机详情',
+     price_calc_expression varchar(100) COMMENT '价格计算方式',
+     is_auto_listing int DEFAULT 0 COMMENT '是否自动上下架',
+     is_filter_brand int DEFAULT 0 COMMENT '是否过滤品牌标题',
+     is_filter_desc_good int DEFAULT 0 COMMENT '过滤描述中的商品',
+     is_add_origin_url int DEFAULT 0 COMMENT '是否在描述中加上原商品链接',
+     filter_title varchar(500) COMMENT 'json格式，过滤标题关键字列表',
+     filter_shop varchar(500) COMMENT 'json格式，过滤店铺列表',
+     is_set_good_id_to_shop_code int DEFAULT 0 COMMENT '是否设置商品id为商家编码',
+     extend_desc varchar(2000) COMMENT '增加的商品描述',
+     title_conf varchar(1000) COMMENT 'json格式，商品标题前缀、后缀，替换关键字',
+     desc_conf varchar(1000) COMMENT 'json格式，商品描述替换规则',
+     create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+     modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+create table cc_task (
+     id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+     url varchar(500) NOT NULL COMMENT '待复制的商品url',
+     status int NOT NULL DEFAULT 0 COMMENT '执行状态',
+     good_id bigint COMMENT '复制完成的商品id',
+     create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+     modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
