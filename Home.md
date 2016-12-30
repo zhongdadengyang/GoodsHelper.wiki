@@ -30,7 +30,7 @@ create table cc_charge (
 ```
 create table cc_job (
      id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-     url text,
+     url text COMMENT '待复制所有商品url',
      postage_id bigint COMMENT '运费模板id',
      image_folder varchar(500) COMMENT '图片目录',
      cid bigint COMMENT '商品分类id',
@@ -57,6 +57,7 @@ create table cc_job (
 ```
 create table cc_task (
      id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+     job_id bigint COMMENT '任务id',
      url varchar(500) NOT NULL COMMENT '待复制的商品url',
      status int NOT NULL DEFAULT 0 COMMENT '执行状态',
      good_id bigint COMMENT '复制完成的商品id',
