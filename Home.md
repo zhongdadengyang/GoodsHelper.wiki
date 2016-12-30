@@ -1,5 +1,6 @@
 表设计：
 
+```
 create table cc_user (
      id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
      user_id varchar(50),
@@ -12,7 +13,9 @@ create table cc_user (
      create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
      modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
 
+```
 create table cc_charge (
      id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
      user_id varchar(50),
@@ -22,7 +25,9 @@ create table cc_charge (
      create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
      modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
 
+```
 create table cc_job (
      id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
      url text,
@@ -47,7 +52,9 @@ create table cc_job (
      create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
      modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
 
+```
 create table cc_task (
      id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
      url varchar(500) NOT NULL COMMENT '待复制的商品url',
@@ -56,4 +63,5 @@ create table cc_task (
      create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
      modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
 
