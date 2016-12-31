@@ -12,7 +12,8 @@ create table cc_user (
      refresh_token varchar(100),
      login_time datetime,
      create_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '创建时间',
-     modify_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间'
+     modify_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间',
+     UNIQUE KEY uk_user_id(user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
