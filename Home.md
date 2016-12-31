@@ -70,7 +70,7 @@ create table cc_task (
      create_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '创建时间',
      modify_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间',
      KEY idx_task_js(job_id, status),
-     KEY idx_task_s(status),
+     KEY idx_task_s(status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
