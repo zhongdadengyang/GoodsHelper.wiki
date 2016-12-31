@@ -11,8 +11,8 @@ create table cc_user (
      access_token varchar(100),
      refresh_token varchar(100),
      login_time datetime,
-     create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-     modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间'
+     create_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '创建时间',
+     modify_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
@@ -23,8 +23,8 @@ create table cc_charge (
      type int DEFAULT 1 COMMENT '计费类型',
      total_count int DEFAULT 0 COMMENT '能够复制商品总数量',
      expire_time datetime NOT NULL COMMENT '过期时间',
-     create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-     modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间',
+     create_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '创建时间',
+     modify_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间',
      KEY idx_charge_u(user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
@@ -52,8 +52,8 @@ create table cc_job (
      extend_desc varchar(2000) COMMENT '增加的商品描述',
      title_conf varchar(1000) COMMENT 'json格式，商品标题前缀、后缀，替换关键字',
      desc_conf varchar(1000) COMMENT 'json格式，商品描述替换规则',
-     create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-     modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间',
+     create_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '创建时间',
+     modify_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间',
      KEY idx_job_u(user_id),
      KEY idx_job_t(create_time)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -67,8 +67,8 @@ create table cc_task (
      url varchar(500) NOT NULL COMMENT '待复制的商品url',
      status int NOT NULL DEFAULT 0 COMMENT '执行状态',
      good_id bigint COMMENT '复制完成的商品id',
-     create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-     modify_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '修改时间',
+     create_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '创建时间',
+     modify_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间',
      KEY idx_task_js(job_id, status),
      KEY idx_task_s(status),
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
