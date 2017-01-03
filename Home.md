@@ -74,7 +74,7 @@ create table cc_task (
      KEY idx_task_s(status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
-
+```
 create table cc_category (
      id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
      cid bigint(20) COMMENT '分类Id',
