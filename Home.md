@@ -79,7 +79,7 @@ create table cc_category (
      id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
      category_id bigint(20) COMMENT '分类Id',
      category_name varchar(100) COMMENT '分类名称',
-     parent_cid bigint(20) COMMENT '父级分类Id',
+     parent_category_id bigint(20) COMMENT '父级分类Id',
      sort_order int(11) COMMENT '分类排序',
      create_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '创建时间',
      modify_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间'
