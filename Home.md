@@ -35,6 +35,7 @@ create table cc_job (
      id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
      user_id varchar(50),
      url text COMMENT '待复制所有商品url',
+     status int DEFAULT 0 COMMENT '任务状态',
      postage_id bigint COMMENT '运费模板id',
      image_folder varchar(500) COMMENT '图片目录',
      cid bigint COMMENT '商品分类id',
