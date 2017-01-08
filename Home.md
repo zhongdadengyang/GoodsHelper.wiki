@@ -69,6 +69,7 @@ create table cc_task (
      url varchar(500) NOT NULL COMMENT '待复制的商品url',
      status int NOT NULL DEFAULT 0 COMMENT '执行状态',
      goods_id bigint COMMENT '复制完成的商品id',
+     message varchar(500) DEFAULT '' COMMENT '执行消息',
      create_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '创建时间',
      modify_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间',
      KEY idx_task_js(job_id, status),
