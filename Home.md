@@ -87,3 +87,16 @@ create table cc_category (
      modify_time datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
+```
+create table cc_property (
+     id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+     category_id bigint DEFAULT 0 COMMENT '商品类型id',
+     property_id bigint DEFAULT 0 COMMENT '属性id',
+     property_name varchar(100) COMMENT '属性名称',
+     property_value_id bigint DEFAULT 0 COMMENT '属性值Id',
+     property_value varchar(100) COMMENT '属性值',
+     property_value_alias varchar(200) COMMENT '属性值别名',
+     is_parent int(11) DEFAULT 0 COMMENT '是否为父级属性',
+     sort_order bigint DEFAULT 0 COMMENT '排列序号'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
