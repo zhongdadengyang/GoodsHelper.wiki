@@ -104,14 +104,19 @@ CREATE TABLE `cc_category` (
 ```
 ```
 create table cc_property (
-     id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
-     category_id bigint DEFAULT 0 COMMENT '商品类型id',
-     property_id bigint DEFAULT 0 COMMENT '属性id',
-     property_name varchar(100) COMMENT '属性名称',
-     property_value_id bigint DEFAULT 0 COMMENT '属性值Id',
-     property_value varchar(100) COMMENT '属性值',
-     property_value_alias varchar(200) COMMENT '属性值别名',
-     parent_property_id bigint DEFAULT 0 COMMENT '父级属性Id',
-     sort_order bigint DEFAULT 0 COMMENT '排列序号'
+    id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    category_id bigint DEFAULT 0 COMMENT '商品类型id',
+    property_id bigint DEFAULT 0 COMMENT '属性id',
+    property_name varchar(100) COMMENT '属性名称',
+    property_value_id bigint DEFAULT 0 COMMENT '属性值Id',
+    property_value varchar(100) COMMENT '属性值',
+    property_value_alias varchar(200) COMMENT '属性值别名',
+    parent_property_id bigint DEFAULT 0 COMMENT '父级属性Id',
+    sort_order bigint DEFAULT 0 COMMENT '排列序号',
+   `creator` varchar(100) DEFAULT '' COMMENT '创建者',
+   `modifier` varchar(100) DEFAULT '' COMMENT '修改者',
+   `create_time` datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '创建时间',
+   `modify_time` datetime NOT NULL DEFAULT '1971-01-01 00:00:00' COMMENT '修改时间',
+    PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
