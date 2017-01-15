@@ -104,7 +104,7 @@ CREATE TABLE `cc_category` (
 ```
 ```
 create table cc_property (
-    id bigint(20) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    id bigint(20) NOT NULL AUTO_INCREMENT,
     category_id bigint DEFAULT 0 COMMENT '商品类型id',
     property_id bigint DEFAULT 0 COMMENT '属性id',
     property_name varchar(100) COMMENT '属性名称',
