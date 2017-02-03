@@ -41,6 +41,7 @@ CREATE TABLE `cc_job` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `user_id` varchar(50) DEFAULT NULL,
   `url` text COMMENT '待复制所有商品url',
+  `type` int(11) DEFAULT '1' COMMENT '复制类型, 1-淘宝, 2-天猫, 3-阿里巴巴, 4-京东',
   `status` int(11) DEFAULT '0' COMMENT '任务状态',
   `postage_id` bigint(20) DEFAULT NULL COMMENT '运费模板id',
   `image_folder` varchar(500) DEFAULT NULL COMMENT '图片目录',
@@ -67,7 +68,7 @@ CREATE TABLE `cc_job` (
   PRIMARY KEY (`id`),
   KEY `idx_job_u` (`user_id`),
   KEY `idx_job_t` (`create_time`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 ```
 
 ```
